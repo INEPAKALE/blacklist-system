@@ -18,6 +18,7 @@ class Users(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=False)
     login: Mapped[str] = mapped_column(String(30), unique=True)
     is_admin: Mapped[bool] = mapped_column(default=False)
+    is_owner: Mapped[bool] = mapped_column(default=False)
 
 
     block: Mapped["BlockedUsers"] = relationship(
