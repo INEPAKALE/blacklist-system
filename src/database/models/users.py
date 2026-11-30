@@ -4,9 +4,10 @@ from sqlalchemy import String, Boolean
 from typing import TYPE_CHECKING
 from .base import Base
 
-
 if TYPE_CHECKING:
     from .blocked_users import BlockedUsers
+    from .sessions import Session
+
 
 class Users(Base):
     __tablename__ = "users"
@@ -20,7 +21,8 @@ class Users(Base):
     is_admin: Mapped[bool] = mapped_column(default=False)
     is_owner: Mapped[bool] = mapped_column(default=False)
 
+    block: Mapped["BlockedUsers"] = relationship(back_populates="user", uselist=False)
 
-    block: Mapped["BlockedUsers"] = relationship(
-        back_populates="user", uselist=False
+    sessions: Mapped[list["Session"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
     )
