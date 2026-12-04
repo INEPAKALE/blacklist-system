@@ -16,7 +16,7 @@ class BlockedUsers(Base):
     user_id: Mapped[int] = mapped_column(
         ForeignKey("users.id"), primary_key=True, unique=True
     )
-    username: Mapped[str] = mapped_column(ForeignKey("users.username"), String(50))
+    username: Mapped[str] = mapped_column(String(50), ForeignKey("users.username"))
     user: Mapped["Users"] = relationship(back_populates="block")
     blocked_at: Mapped[date] = mapped_column(Date, index=True)
     reason: Mapped[str | None] = mapped_column(String(250))
