@@ -6,9 +6,16 @@ from alembic import context
 from dotenv import load_dotenv
 from sqlalchemy.ext.asyncio import async_engine_from_config
 import sys
+from pathlib import Path
+
 
 sys.path.append(os.getcwd())
 load_dotenv()
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+
 
 
 config = context.config
@@ -26,7 +33,7 @@ target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
-    """Запуск миграций в 'offline' режиме."""
+   
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
@@ -40,7 +47,7 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection) -> None:
-    """Вспомогательная функция для выполнения миграций внутри синхронного контекста."""
+    
     context.configure(connection=connection, target_metadata=target_metadata)
 
     with context.begin_transaction():
@@ -48,7 +55,7 @@ def do_run_migrations(connection) -> None:
 
 
 async def run_migrations_online() -> None:
-    """Запуск миграций в 'online' режиме (асинхронно)."""
+
 
     connectable = async_engine_from_config(
         config.get_section(config.config_ini_section, {}),
