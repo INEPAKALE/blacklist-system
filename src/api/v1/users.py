@@ -11,14 +11,14 @@ router = APIRouter(prefix="/users", tags=["users"])
 
 @router.get("/{id}", response_model=UserResponse)
 async def get_user(id: int, session: AsyncSession = Depends(get_db)):
-    get_user = await check_user(session, id)
+    user = await check_user(session, id)
 
-    if get_user is None:
+    if user is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="user not found"
         )
 
-    return get_user
+    return user
 
 
 @router.delete("/{id}")
